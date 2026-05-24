@@ -1,0 +1,28 @@
+# 虚拟环境
+.venv/
+
+# 临时文件
+temp/
+logs/
+
+# PID 文件
+*.pid
+
+# pyproject.toml（本地创建，不提交）
+**/pyproject.toml
+
+# uv.lock
+**/uv.lock
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
