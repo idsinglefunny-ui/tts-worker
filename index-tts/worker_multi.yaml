@@ -1,0 +1,32 @@
+# IndexTTS2 多源 Worker 配置文件
+# 使用方法: uv run worker_multi.py --config worker_multi.yaml
+
+# 任务源配置（支持多个后端）
+sources:
+  # 后端1: speechstudio
+  - url: "https://www.speechstudio.io/api"
+    api_key: "tts_0123456"
+
+  # 后端2: index-tts.cn (国内)
+  - url: "https://www.index-tts.cn/api"
+    api_key: "tts_0123456"
+
+  # 测试
+  - url: "http://117.72.76.53:58789/api"
+    api_key: "123456"
+
+
+# Worker 配置
+provider: "indextts2"           # 模型类型
+poll_interval: 2                # 轮询间隔（秒）
+max_retries: 3                  # 提交结果失败时的最大重试次数
+retry_delay: 5                  # 重试间隔（秒）
+idle_timeout_minutes: 30        # 模型空闲超时时间（分钟），超时后自动卸载模型
+synthesize_timeout: 900         # 合成超时时间（秒），长文本（100+秒音频）可能需要 5-15 分钟
+
+# 模型配置（从环境变量读取，或使用默认值）
+model:
+  model_dir: "checkpoints"
+  use_fp16: false
+  use_deepspeed: false
+  use_cuda_kernel: false
